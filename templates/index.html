@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/reset.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='reset.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
+    <title>Front_FaceID</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__top">
+                <!-- Имя программы -->
+                <div class="name__container">
+                    <h1 class="name__title">Face Recognition System</h1>
+                </div>
+                <!-- Менюшка -->
+                <!-- <div class="header__top-menu">
+                    <nav class="header__menu-nav">
+
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Search..." />
+                        </div>
+
+                        <button class="btn">Statistics</button>
+
+                    </nav>
+                </div> -->
+                <!-- Версия -->
+                <div class="version__container">
+                    <h1 class="version__title">             V 1.1 Open Beta</h1>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <!-- Главная часть -->
+    <section class="main">
+
+        <div class="main_containerInfo">
+            <div class="blockInfo">
+                <div class="blockInfoContainer">
+                    <p>Всего пользователей</p>
+                    <div>0</div>
+                </div>
+                <img src="./images/Person1.png" alt="">
+            </div>
+            <div class="blockInfo">
+                <div class="blockInfoContainer">
+                    <p>Всего сканирований</p>
+                    <div>0</div>
+                </div>
+                <img src="./images/ScanFace.png" alt="">
+            </div>
+            <div class="blockInfo">
+                <div class="blockInfoContainer">
+                    <p>Статус камеры</p>
+                    <div>Inactive</div>
+                </div>
+                <img src="./images/Camera.png" alt="">
+            </div>
+            <div class="blockInfo">
+                <div class="blockInfoContainer">
+                    <p>COM-порт</p>
+                    <div>Not Connected</div>
+                </div>
+                <img src="./images/COM.png" alt="">
+            </div>
+        </div>
+
+        <div class="main_container">
+
+            <div class="main_container-1">
+                <div class="serial-controls">
+                    <div class="com-port-selector">
+                        <label>COM-порт: </label>
+                        <select id="com-port-select">
+                            <option value="">Выберите порт...</option>
+                        </select>
+                        <button onclick="loadComPorts()">Обновить список</button>
+                        <button onclick="connectComPort()">Подключить</button>
+                    </div>
+                </div>
+                <!-- Блок для передачи видео потока и тестового поля -->
+                <!-- Видео поток -->
+                <div class="video-container">
+                        <img src="{{ url_for('video_feed') }}" alt="Видеопоток">
+                </div>
+
+                <!-- Текст -->
+                <div class="Last_Name_First_Name_Family">
+                    Name PlaceHolder
+                </div>
+                <div class="Last_Name_First_Name_Family">
+                    Name PlaceHolder
+                </div>
+
+            </div>
+            <!-- Блок для статистики -->
+            <div class="main__containerCounter">
+
+                <div class="Counter">
+
+                    <div class="Counter--top">
+
+                        <div class="Counter--top1">
+                            <span class="main__container-span1"></span>
+                            <span class="main__container-span2"></span>
+                            <span class="main__container-span3"></span>
+                            <span class="main__container-span4"></span>
+                        </div>
+
+                        <div class="Counter--top2">
+                            <span class="people__head"></span>
+                            <span class="people__body"></span>
+                        </div>
+
+                        <div class="Counter--top3">
+                            <span class="main__container-span4"></span>
+                            <span class="main__container-span3"></span>
+                            <span class="main__container-span2"></span>
+                            <span class="main__container-span1"></span>
+                        </div>
+
+                    </div>
+                    <!-- Статистика (Кол.Людей) -->
+                    <div class="Counter--bottom">
+                        <p>69</p>   
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="user-management">
+                <div class="main_searchInfo">
+
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search..." />
+                    </div>
+                    <button class="btn" onclick="showStatistics()">Statistics</button>
+                </div>
+                
+                <div id="user-list" class="user-list"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="hr"> </div>
+    <!-- Тех. Информация -->
+    <section class="Technical_Information">
+        <div class="main_information">
+
+            <div class="main_information_block mib1">
+                <p>Service Data</p>
+                <div id="CPU Usage" class="CPU_Usage">CPU Usage: NN%</div>
+                <div id="RAM_Usage" class="RAM_Usage">RAM Usage: NN%</div>
+                <div id="CPU_Temp" class="CPU_Temp">CPU Temp: NN C</div>
+            </div>
+
+            <div class="main_information_block mib2">
+                <div id="HH-MM" class="HH-MM">ЧЧ:ММ</div>
+            </div>
+
+            <div class="main_information_block mib3">
+                <div class="information_block-container">
+                    <a href="" id="start" class="information_block-btn start">Start</a>
+                    <p>Запуск Комплекса Сканирования лиц</p>
+                </div>
+                <div class="information_block-container">
+                    <a href="" id="stop" class="information_block-btn stop">Stop</a>
+                    <p>Остановка Комплекса Сканирования лиц</p>
+                </div>
+                <div class="information_block-container">
+                    <a href="" id="restart" class="information_block-btn restart">Restart</a>
+                    <p>Перезапуск Комплекса Сканирования лиц</p>
+                </div>
+                <div class="information_block-container">
+                    <a href="" id="reboot" class="information_block-btn reboot">Reboot</a>
+                    <p>Перезапуск ПК</p>
+                </div>
+            </div>
+
+            <div class="main_information_block mib4">
+                <p>Othrer Informaiton</p>
+                <div id="indicator" class="indicator">
+                    <p id="info_indicator" class="info_indicator">OFF</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="../static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+@media (width <= 1400px){
+    .header{
+        padding: 0 60px 15px 60px;
+    }
+    .main{
+        padding: 0 60px 50px 60px;
+    }
+    
+}
+
+@media (width <=1200px){
+    .main__containerCounter{
+        display: none;
+    }
+    .main_containerInfo{
+        display: flex;
+        flex-wrap: wrap;
+
+    }
+}
+
+@media (width <= 860px){
+    .header{
+        display:none;
+    }
+    .main_containerInfo{
+        display: none;
+    }
+    .main__containerCounter{
+        display: none;
+    }
+    .user-management{
+        display: none;
+    }
+    .com-port-selector{
+        display:none;
+    }
+    .hr{
+        display:none;
+    }
+    .Technical_Information{
+        display: none;
+    }
+    .main_container{
+        display: flex;
+        justify-content: center;
+    }
+}
